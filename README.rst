@@ -12,6 +12,16 @@ Highlights
 - Token-oriented types: ``ApiTokenCredential``, ``SecretTokenCredential``, ``PersonalApiTokenCredential``.
 - Vendor-specific credentials: ``GithubTokenCredential``, ``GithubAppCredential``, ``AwsAccessKeyCredential``, and ``AzureClientSecretCredential``.
 - ``WifiChoiceCredential`` for network-selection scenarios.
+- ``MutualTlsCredential`` (category ``mutual-tls``) for mutual-TLS material: ``certfile``, ``keyfile`` and ``ca_certs`` paths plus an optional ``keypasswd``.  The key path and password are masked in ``repr`` and ``as_redacted_dict``; a missing path raises ``ConfigurationError`` at load.
+
+  .. code-block:: yaml
+
+     credentials:
+       - identifier: tasker-controller-tls
+         category: mutual-tls
+         certfile: ~/.tasker/controller-cert.pem
+         keyfile: ~/.tasker/controller-key.pem
+         ca_certs: ~/.tasker/tasker-ca.pem
 - Structurally satisfies the ``IBasicCredential`` ``typing.Protocol`` from ``codecraftai-foundations`` (the protocol is structural, so no explicit inheritance or runtime dependency is required).
 
 Repository Structure
