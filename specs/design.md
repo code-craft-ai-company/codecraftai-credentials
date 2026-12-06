@@ -29,6 +29,7 @@ ccai/credentials/
     ├── basiccredential.py
     ├── githubappcredential.py
     ├── githubtokencredential.py
+    ├── mutualtlscredential.py
     ├── personalapitokencredential.py
     ├── publickeycredential.py
     ├── secrettokencredential.py
@@ -90,6 +91,7 @@ Each credential type implements:
 | `azure-client-secret` | Azure service principal credentials | Azure service testing |
 | `github-app` | GitHub application private keys | GitHub API automation |
 | `github-token` | GitHub personal access tokens | Git operations, GitHub API |
+| `mutual-tls` | Certificate, private key and CA bundle paths (key path and `keypasswd` are secret) | Mutual-TLS clients and servers (tasker controller/nodes) |
 | `personal-api-token` | Personal API tokens | User-specific API access |
 | `public-key` | Public key authentication | Certificate-based auth |
 | `secret-token` | Generic secret tokens | Custom authentication schemes |

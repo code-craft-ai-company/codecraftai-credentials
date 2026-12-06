@@ -27,6 +27,7 @@ from ccai.credentials.basecredential import BaseCredential, is_sensitive_field
 from ccai.credentials.basiccredential import BasicCredential
 from ccai.credentials.githubappcredential import GithubAppCredential
 from ccai.credentials.githubtokencredential import GithubTokenCredential
+from ccai.credentials.mutualtlscredential import MutualTlsCredential
 from ccai.credentials.personalapitokencredential import PersonalApiTokenCredential
 from ccai.credentials.publickeycredential import PublicKeyCredential
 from ccai.credentials.secrettokencredential import SecretTokenCredential
@@ -54,6 +55,7 @@ CATEGORY_CREDENTIAL_CLASSES: Dict[str, Type[BaseCredential]] = {
     "rest-basic": BasicCredential,
     "github-app": GithubAppCredential,
     "github-token": GithubTokenCredential,
+    "mutual-tls": MutualTlsCredential,
     "personal-api-token": PersonalApiTokenCredential,
     "public-key": PublicKeyCredential,
     "secret-token": SecretTokenCredential,
@@ -377,6 +379,10 @@ class CredentialManager:
                             credobj = GithubTokenCredential(**credential)
                             self._credentials[ident] = credobj
 
+                        elif category == "mutual-tls":
+                            credobj = MutualTlsCredential(**credential)
+                            self._credentials[ident] = credobj
+
                         elif category == "personal-api-token":
                             credobj = PersonalApiTokenCredential(**credential)
                             self._credentials[ident] = credobj
@@ -612,6 +618,8 @@ class CredentialManager:
                         child_errors, child_warnings = GithubAppCredential.validate(cinfo)
                     elif category == "github-token":
                         child_errors, child_warnings = GithubTokenCredential.validate(cinfo)
+                    elif category == "mutual-tls":
+                        child_errors, child_warnings = MutualTlsCredential.validate(cinfo)
                     elif category == "personal-api-token":
                         child_errors, child_warnings = PersonalApiTokenCredential.validate(cinfo)
                     elif category == "public-key":
