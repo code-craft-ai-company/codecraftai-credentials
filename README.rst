@@ -22,6 +22,16 @@ Highlights
          certfile: ~/.tasker/controller-cert.pem
          keyfile: ~/.tasker/controller-key.pem
          ca_certs: ~/.tasker/tasker-ca.pem
+- ``TwingateConnectorCredential`` (category ``twingate-connector``) for a Twingate connector's ``access_token`` and ``refresh_token`` (both required) plus an optional, non-secret ``network`` (the remote network name).  Both tokens are masked in ``repr`` and ``as_redacted_dict`` and never appear in validation messages; a missing token raises ``ConfigurationError`` at load.
+
+  .. code-block:: yaml
+
+     credentials:
+       - identifier: tg-connector-lab1
+         category: twingate-connector
+         access_token: <connector access token>
+         refresh_token: <connector refresh token>
+         network: acme
 - Structurally satisfies the ``IBasicCredential`` ``typing.Protocol`` from ``codecraftai-foundations`` (the protocol is structural, so no explicit inheritance or runtime dependency is required).
 
 Repository Structure

@@ -34,6 +34,7 @@ from ccai.credentials.secrettokencredential import SecretTokenCredential
 from ccai.credentials.sshcredential import SshCredential
 from ccai.credentials.tailscaleauthkeycredential import TailscaleAuthKeyCredential
 from ccai.credentials.tailscaleoauthcredential import TailscaleOAuthCredential
+from ccai.credentials.twingateconnectorcredential import TwingateConnectorCredential
 from ccai.credentials.twingateserviceaccountcredential import TwingateServiceAccountCredential
 from ccai.credentials.wifichoicecredential import WifiChoiceCredential
 
@@ -62,6 +63,7 @@ CATEGORY_CREDENTIAL_CLASSES: Dict[str, Type[BaseCredential]] = {
     "ssh": SshCredential,
     "tailscale-authkey": TailscaleAuthKeyCredential,
     "tailscale-oauth": TailscaleOAuthCredential,
+    "twingate-connector": TwingateConnectorCredential,
     "twingate-service-account": TwingateServiceAccountCredential,
     "wifi-choice": WifiChoiceCredential,
 }
@@ -407,6 +409,10 @@ class CredentialManager:
                             credobj = TailscaleOAuthCredential(**credential)
                             self._credentials[ident] = credobj
 
+                        elif category == "twingate-connector":
+                            credobj = TwingateConnectorCredential(**credential)
+                            self._credentials[ident] = credobj
+
                         elif category == "twingate-service-account":
                             credobj = TwingateServiceAccountCredential(**credential)
                             self._credentials[ident] = credobj
@@ -630,6 +636,8 @@ class CredentialManager:
                         child_errors, child_warnings = TailscaleAuthKeyCredential.validate(cinfo)
                     elif category == "tailscale-oauth":
                         child_errors, child_warnings = TailscaleOAuthCredential.validate(cinfo)
+                    elif category == "twingate-connector":
+                        child_errors, child_warnings = TwingateConnectorCredential.validate(cinfo)
                     elif category == "twingate-service-account":
                         child_errors, child_warnings = TwingateServiceAccountCredential.validate(cinfo)
                     elif category == "wifi-choice":
