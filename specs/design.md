@@ -34,6 +34,7 @@ ccai/credentials/
     ├── publickeycredential.py
     ├── secrettokencredential.py
     ├── sshcredential.py
+    ├── twingateconnectorcredential.py
     └── wifichoicecredential.py
 ```
 
@@ -95,6 +96,7 @@ Each credential type implements:
 | `personal-api-token` | Personal API tokens | User-specific API access |
 | `public-key` | Public key authentication | Certificate-based auth |
 | `secret-token` | Generic secret tokens | Custom authentication schemes |
+| `twingate-connector` | Twingate connector access and refresh tokens (both secret) plus an optional remote network name | Twingate connector joins |
 | `wifi-choice` | WiFi network credentials | Network testing scenarios |
 
 ### Multi-Category Support
