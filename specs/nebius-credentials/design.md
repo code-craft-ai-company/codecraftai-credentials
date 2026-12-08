@@ -44,12 +44,27 @@ class NebiusServiceAccountCredential(BaseCredential):
         *,
         identifier: str,
         categories: List[str],
-        token: str,
+        token: Optional[str] = None,
         role: Optional[str] = "priv",
+        service_account_id: Optional[str] = None,
+        public_key_id: Optional[str] = None,
+        private_key: Optional[str] = None,
     ) -> None: ...
 
     @property
-    def token(self) -> str: ...
+    def token(self) -> Optional[str]: ...        # static IAM access token form
+
+    @property
+    def service_account_id(self) -> Optional[str]: ...   # key form: JWT iss/sub
+
+    @property
+    def public_key_id(self) -> Optional[str]: ...        # key form: JWT kid
+
+    @property
+    def private_key(self) -> Optional[str]: ...          # key form: PEM, RS256 signing
+
+    @property
+    def has_service_account_key(self) -> bool: ...
 
     @classmethod
     def validate(cls, cred_info: Dict[str, Any]) -> Tuple[List[str], List[str]]: ...

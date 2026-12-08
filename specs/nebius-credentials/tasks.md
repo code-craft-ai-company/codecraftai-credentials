@@ -15,3 +15,7 @@
       serialise → reconstruct equality over arbitrary valid tokens.
 - [x] 9. Cross-link this spec from
       `codecraftai-provisioning/specs/venue-nebius/design.md`.
+
+## D80
+
+- [x] Service-account key form (`service_account_id`, `public_key_id`, `private_key`), additive to the token form.
